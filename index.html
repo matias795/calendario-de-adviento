@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Días para Vos — Calendario de Adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       VARIABLES Y ESTILOS BASE
+       ===================================================================== */
+    :root {
+      --bg-dark: #070709;
+      --gold-1: #f9e7b2;
+      --gold-2: #d4af37;
+      --gold-3: #9e7216;
+      --text-main: #f8f5ee;
+      --text-muted: #cfc4ad;
+      --box-matte-top: #232329;
+      --box-matte-bottom: #121215;
+      --radius-xl: 26px;
+      --radius-md: 16px;
+      --shadow-main: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Alternancia limpia entre vistas */
+    .view {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .view.active-view {
+      display: flex;
+    }
+
+    /* =====================================================================
+       1. PANTALLA DE PRESENTACIÓN INICIAL (#view-welcome)
+       ===================================================================== */
+    .view-welcome {
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background-color: #070709;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.2), transparent 44%),
+        radial-gradient(circle at 84% 80%, rgba(249, 231, 178, 0.14), transparent 48%),
+        url("1000174833.png"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.26'%3E%3Cpath d='M-20 82 Q 105 22, 220 96 T 460 72' stroke-width='2.2'/%3E%3Cpath d='M-15 362 Q 130 302, 248 372 T 465 344' stroke-width='1.8'/%3E%3Cpath d='M74 162 C74 152, 88 152, 88 162 C88 152, 102 152, 102 162 C102 174, 88 182, 88 182 C88 182, 74 174, 74 162 Z' stroke-width='1.5'/%3E%3Cpath d='M335 215 C335 206, 347 206, 347 215 C347 206, 359 206, 359 215 C359 225, 347 232, 347 232 C347 232, 335 225, 335 215 Z' stroke-width='1.5'/%3E%3C/g%3E%3Cg fill='%23f9e7b2' fill-opacity='0.48'%3E%3Cpolygon points='145,42 148,50 156,53 148,56 145,64 142,56 134,53 142,50'/%3E%3Cpolygon points='365,112 367.5,117.5 373,120 367.5,122.5 365,128 362.5,122.5 357,120 362.5,117.5'/%3E%3Cpolygon points='216,278 218.5,284 225,286.5 218.5,289 216,295 213.5,289 207,286.5 213.5,284'/%3E%3Ccircle cx='54' cy='252' r='2'/%3E%3Ccircle cx='292' cy='64' r='1.8'/%3E%3Ccircle cx='390' cy='298' r='2.2'/%3E%3Ccircle cx='124' cy='390' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, cover, cover, 440px 440px;
+      background-position: center, center, center, top left;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(160deg, rgba(19, 18, 22, 0.92), rgba(9, 9, 12, 0.96));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(249, 231, 178, 0.36);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(249, 231, 178, 0.22);
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .welcome-card {
+        padding: 44px 38px;
+      }
+    }
+
+    .welcome-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(249, 231, 178, 0.35);
+      color: var(--gold-1);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .welcome-title {
+      font-size: clamp(2.4rem, 7vw, 3.3rem);
+      line-height: 1.06;
+      color: var(--gold-1);
+      margin-bottom: 16px;
+      text-shadow: 0 4px 22px rgba(212, 175, 55, 0.25);
+    }
+
+    .welcome-copy {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #faebb9 0%, #d4af37 52%, #9e7216 100%);
+      color: #141007;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* =====================================================================
+       2. VISTA DEL CALENDARIO (#view-calendar)
+       ===================================================================== */
+    .view-calendar {
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 64px;
+      background-color: #080706;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 52%),
+        radial-gradient(circle at 14% 78%, rgba(212, 175, 55, 0.12), transparent 42%),
+        url("1000174834.png"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.22'%3E%3Cpath d='M0 56 C 95 14, 190 96, 380 34' stroke-width='2'/%3E%3Cpath d='M0 312 C 115 262, 230 348, 380 288' stroke-width='1.6'/%3E%3Crect x='46' y='138' width='38' height='38' rx='6' stroke-width='1.4'/%3E%3Cpath d='M65 138 V176 M46 157 H84' stroke-width='1.2'/%3E%3Crect x='294' y='192' width='34' height='34' rx='6' stroke-width='1.4'/%3E%3Cpath d='M311 192 V226 M294 209 H328' stroke-width='1.2'/%3E%3C/g%3E%3Cg fill='%23f9e7b2' fill-opacity='0.48'%3E%3Cpolygon points='102,32 104.5,38 111,40.5 104.5,43 102,49 99.5,43 93,40.5 99.5,38'/%3E%3Cpolygon points='272,226 274.5,232 281,234.5 274.5,237 272,243 269.5,237 263,234.5 269.5,232'/%3E%3Ccircle cx='36' cy='232' r='2'/%3E%3Ccircle cx='340' cy='326' r='2'/%3E%3Ccircle cx='168' cy='94' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, cover, cover, 380px 380px;
+      background-position: center, center, center, top left;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    }
+
+    .calendar-header {
+      width: 100%;
+      max-width: 860px;
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 20px 18px;
+      border-radius: var(--radius-xl);
+      background: rgba(11, 10, 13, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: var(--shadow-main);
+    }
+
+    .calendar-header h1 {
+      font-size: clamp(2rem, 5.5vw, 2.85rem);
+      color: var(--gold-1);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .calendar-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       GRILLA ASIMÉTRICA COMPACTA SIN HUECOS (grid-auto-flow: dense)
+       ===================================================================== */
+    .gift-grid {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-flow: dense;
+      grid-auto-rows: 132px;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .gift-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 138px;
+        gap: 18px;
+      }
+    }
+
+    .gift-1 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gift-2 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .gift-3 {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+    .gift-4 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .gift-5 {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .gift-6 {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+    .gift-7 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .gift-8 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .gift-9 {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .gift-10 {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+
+    @media (min-width: 680px) {
+      .gift-1 {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .gift-2 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .gift-3 {
+        grid-column: span 1;
+        grid-row: span 2;
+      }
+      .gift-4 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .gift-5 {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .gift-6 {
+        grid-column: span 1;
+        grid-row: span 2;
+      }
+      .gift-7 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .gift-8 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .gift-9 {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .gift-10 {
+        grid-column: 1 / -1;
+        grid-row: span 1;
+      }
+    }
+
+    /* Caja negra mate con cinta y moño dorado desplazado a un costado */
+    .gift-box {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: linear-gradient(155deg, var(--box-matte-top) 0%, var(--box-matte-bottom) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gift-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(249, 231, 178, 0.68);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8), 0 0 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .gift-box:active {
+      transform: scale(0.98);
+    }
+
+    /* Cinta vertical dorada desplazada hacia un costado */
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22%;
+      width: 13px;
+      background: linear-gradient(90deg, #9c6e12 0%, #f9e7b2 50%, #c89728 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+      pointer-events: none;
+    }
+
+    /* Cinta horizontal dorada desplazada hacia arriba */
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 26%;
+      height: 11px;
+      background: linear-gradient(180deg, #f9e7b2 0%, #c89728 55%, #8a5e0d 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+      pointer-events: none;
+    }
+
+    /* Moño dorado en el cruce lateral */
+    .gift-bow {
+      position: absolute;
+      top: 26%;
+      right: 22%;
+      transform: translate(50%, -50%);
+      width: 42px;
+      height: 32px;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      width: 19px;
+      height: 17px;
+      border-radius: 50% 50% 18% 50%;
+      background: linear-gradient(135deg, #fff2c4 0%, #d4af37 65%, #8c6213 100%);
+      border: 1px solid rgba(255, 242, 196, 0.6);
+    }
+
+    .gift-bow::before {
+      left: 1px;
+      transform: rotate(-22deg);
+    }
+
+    .gift-bow::after {
+      right: 1px;
+      border-radius: 50% 50% 50% 18%;
+      transform: rotate(22deg) scaleX(-1);
+    }
+
+    .gift-bow-center {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f9e7b2, #9e7216);
+      z-index: 4;
+    }
+
+    /* Caja especial dorada para el Día 10 */
+    .gift-box.is-final {
+      background: linear-gradient(135deg, #3b2807 0%, #7c5611 35%, #d4af37 75%, #f9e7b2 100%);
+      border: 2px solid #fff0bd;
+      box-shadow: 0 18px 40px rgba(212, 175, 55, 0.34);
+    }
+
+    .gift-box.is-final::before {
+      right: 15%;
+      width: 17px;
+      background: linear-gradient(90deg, #fff8dc 0%, #e5b746 50%, #7a530d 100%);
+    }
+
+    .gift-box.is-final::after {
+      top: 30%;
+      height: 13px;
+      background: linear-gradient(180deg, #fff8dc 0%, #e5b746 55%, #7a530d 100%);
+    }
+
+    .gift-box.is-final .gift-bow {
+      top: 30%;
+      right: 15%;
+      transform: translate(50%, -50%) scale(1.2);
+    }
+
+    .gift-box.is-final .gift-info {
+      background: rgba(13, 10, 4, 0.84);
+      border-color: rgba(255, 240, 189, 0.55);
+    }
+
+    .gift-info {
+      position: relative;
+      z-index: 4;
+      background: rgba(9, 9, 12, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(249, 231, 178, 0.24);
+      border-radius: 12px;
+      padding: 8px 11px;
+      max-width: 72%;
+    }
+
+    .gift-day {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+
+    .gift-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .gift-status {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(249, 231, 178, 0.16);
+      color: var(--gold-1);
+    }
+
+    .gift-box.is-locked {
+      opacity: 0.62;
+    }
+
+    .gift-box.is-locked .gift-status {
+      background: rgba(255, 255, 255, 0.1);
+      color: #d4d4d8;
+    }
+
+    .gift-box.is-redeemed .gift-status {
+      background: rgba(22, 163, 74, 0.24);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .is-shaking {
+      animation: shakeAnim 0.35s ease;
+    }
+
+    /* =====================================================================
+       MODAL DE CUPONES Y DÍA 10
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 6, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141317;
+      color: var(--text-main);
+      border: 1px solid rgba(249, 231, 178, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 24px 18px 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+    }
+
+    @media (min-width: 640px) {
+      .modal-card {
+        padding: 28px 26px 30px;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* Cupón horizontal con muescas, taloncillo izquierdo y línea punteada (sin código de barras) */
+    .ticket-coupon {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      min-height: 196px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--t-bg, #fdf2f8);
+      border: 2.5px solid var(--t-accent, #db2777);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      margin: 14px 0 18px;
+    }
+
+    .ticket-coupon::before,
+    .ticket-coupon::after {
+      content: '';
+      position: absolute;
+      left: 96px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #141317;
+      border: 2.5px solid var(--t-accent, #db2777);
+      z-index: 5;
+    }
+
+    .ticket-coupon::before {
+      top: -12px;
+      transform: translateX(-50%);
+    }
+
+    .ticket-coupon::after {
+      bottom: -12px;
+      transform: translateX(-50%);
+    }
+
+    @media (min-width: 480px) {
+      .ticket-coupon::before,
+      .ticket-coupon::after {
+        left: 112px;
+      }
+    }
+
+    .ticket-stub {
+      width: 96px;
+      flex-shrink: 0;
+      background: var(--t-stub, #fbcfe8);
+      color: var(--t-ink, #831843);
+      border-right: 2.5px dashed var(--t-accent, #db2777);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 8px;
+      text-align: center;
+    }
+
+    @media (min-width: 480px) {
+      .ticket-stub {
+        width: 112px;
+      }
+    }
+
+    .ticket-stub-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ticket-stub-marks {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 1rem;
+      line-height: 1;
+      color: var(--t-accent, #db2777);
+    }
+
+    .ticket-stub-date {
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .ticket-body {
+      flex: 1;
+      padding: 18px 18px 18px 20px;
+      background: var(--t-panel, #ffffff);
+      color: var(--t-ink, #1f2937);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .ticket-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--t-pill, #fce7f3);
+      color: var(--t-accent, #be185d);
+      margin-bottom: 8px;
+    }
+
+    .ticket-emoji {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .ticket-desc {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      opacity: 0.92;
+    }
+
+    .redeemed-stamp {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      background: rgba(255, 255, 255, 0.95);
+      color: #15803d;
+      border: 3.5px solid #15803d;
+      border-radius: 12px;
+      padding: 6px 16px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 8;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .ticket-coupon.is-redeemed .redeemed-stamp {
+      display: block;
+    }
+
+    .btn-redeem {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-redeem:hover {
+      background: #15803d;
+    }
+
+    .btn-redeem:active {
+      transform: scale(0.98);
+    }
+
+    .png-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(249, 231, 178, 0.25);
+      text-align: center;
+    }
+
+    .png-box.is-visible {
+      display: block;
+    }
+
+    .png-box img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .png-download-link {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(249, 231, 178, 0.16);
+      color: var(--gold-1);
+      border: 1px solid rgba(249, 231, 178, 0.4);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Día 10: Únicamente la carta con estilo crema/dorado elegante */
+    .letter-card {
+      background: linear-gradient(165deg, #fffdf7 0%, #f9f1df 100%);
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 26px 22px;
+      margin: 14px 0 6px;
+      line-height: 1.75;
+      color: #261e12;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+
+    .letter-card p {
+      font-size: 0.97rem;
+      margin-bottom: 14px;
+    }
+
+    .letter-card p.letter-salutation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #7c5611;
+      margin-bottom: 16px;
+    }
+
+    .letter-card p.letter-closing {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #8c1d40;
+      text-align: center;
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #18181b;
+      color: var(--gold-1);
+      border: 1px solid rgba(249, 231, 178, 0.4);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      z-index: 90;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       VISTA 1: PRESENTACIÓN INICIAL
+       ===================================================================== -->
+  <section id="view-welcome" class="view view-welcome" aria-label="Bienvenida">
+    <div class="welcome-card">
+      <div class="welcome-tag">✦ Sorpresa de 10 Días ✦</div>
+      <h1 class="font-serif-title welcome-title">Bienvenida...</h1>
+      <p class="welcome-copy">
+        Quise preparar una sorpresa especial para vos, para que los próximos 10 días tengan un detalle distinto pensado para nosotros.
+      </p>
+      <button type="button" id="goToSurpriseBtn" class="btn-gold">
+        Ir a sorpresa ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VISTA 2: CALENDARIO DE 10 DÍAS
+       ===================================================================== -->
+  <main id="view-calendar" class="view view-calendar" aria-label="Calendario de Adviento">
+    <header class="calendar-header">
+      <h1 class="font-serif-title">10 Días para Vos</h1>
+      <p>Del 12 al 21 de diciembre de 2026 • Un regalo por día</p>
+    </header>
+
+    <div id="giftGrid" class="gift-grid"></div>
+  </main>
+
+  <!-- =====================================================================
+       MODAL DE CUPÓN Y DÍA 10
+       ===================================================================== -->
+  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WHATSAPP_NUMBER = '5492233433094';
+      var STORAGE_KEY = 'calendario_10_dias_v5';
+
+      // Sanitiza cualquier campo para que nunca aparezca "undefined" ni "null"
+      function safeText(val, fallback) {
+        var fb = typeof fallback === 'string' ? fallback : '';
+        if (val === null || val === undefined) return fb;
+        var s = String(val).trim();
+        if (!s || s.toLowerCase() === 'undefined' || s.toLowerCase() === 'null') {
+          return fb;
+        }
+        return s;
+      }
+
+      var DAYS = [
+        {
+          day: 1,
+          date: '2026-12-12',
+          dateLabel: '12 Dic',
+          sizeClass: 'gift-1',
+          emoji: '☕',
+          tag: 'Cupón de encuentro',
+          title: 'Cita en Cafetería',
+          desc: 'Válido para ir a una cita en cafetería juntos y charlar tranquilos.',
+          colors: {
+            bg: '#fdf6ee',
+            stub: '#e7d3be',
+            panel: '#fffdf9',
+            pill: '#f3e5d5',
+            accent: '#7c4a27',
+            ink: '#3b2110'
+          }
+        },
+        {
+          day: 2,
+          date: '2026-12-13',
+          dateLabel: '13 Dic',
+          sizeClass: 'gift-2',
+          emoji: '🧉',
+          tag: 'Cupón de costa',
+          title: 'Tarde de Mates en la Playa',
+          desc: 'Válido para una tarde de mates en la playa frente al mar.',
+          colors: {
+            bg: '#effcf9',
+            stub: '#b8ebe2',
+            panel: '#ffffff',
+            pill: '#d4f5ef',
+            accent: '#0f766e',
+            ink: '#134e4a'
+          }
+        },
+        {
+          day: 3,
+          date: '2026-12-14',
+          dateLabel: '14 Dic',
+          sizeClass: 'gift-3',
+          emoji: '🎬',
+          tag: 'Cupón de salida',
+          title: 'Salida al Cine Juntos',
+          desc: 'Válido para ir al cine juntos con pochoclos incluidos.',
+          colors: {
+            bg: '#fff1f2',
+            stub: '#fecdd3',
+            panel: '#ffffff',
+            pill: '#ffe4e6',
+            accent: '#be123c',
+            ink: '#6b0f26'
+          }
+        },
+        {
+          day: 4,
+          date: '2026-12-15',
+          dateLabel: '15 Dic',
+          sizeClass: 'gift-4',
+          emoji: '🍨',
+          tag: 'Cupón dulce',
+          title: 'Válido por un Helado',
+          desc: 'Válido para compartir un helado o algo dulce en un paseo.',
+          colors: {
+            bg: '#fdf2f8',
+            stub: '#fbcfe8',
+            panel: '#ffffff',
+            pill: '#fce7f3',
+            accent: '#be185d',
+            ink: '#6b0d36'
+          }
+        },
+        {
+          day: 5,
+          date: '2026-12-16',
+          dateLabel: '16 Dic',
+          sizeClass: 'gift-5',
+          emoji: '✨',
+          tag: 'Cupón especial',
+          title: 'Cita Sorpresa',
+          desc: 'Válido para una cita sorpresa preparada especialmente para vos.',
+          colors: {
+            bg: '#f5f3ff',
+            stub: '#ddd6fe',
+            panel: '#ffffff',
+            pill: '#ede9fe',
+            accent: '#6d28d9',
+            ink: '#3b167a'
+          }
+        },
+        {
+          day: 6,
+          date: '2026-12-17',
+          dateLabel: '17 Dic',
+          sizeClass: 'gift-6',
+          emoji: '🍽️',
+          tag: 'Cupón de cena',
+          title: 'Una Cita a Comer',
+          desc: 'Válido para ir a una cita a comer algo rico juntos.',
+          colors: {
+            bg: '#fff7ed',
+            stub: '#fed7aa',
+            panel: '#ffffff',
+            pill: '#ffedd5',
+            accent: '#c2410c',
+            ink: '#632006'
+          }
+        },
+        {
+          day: 7,
+          date: '2026-12-18',
+          dateLabel: '18 Dic',
+          sizeClass: 'gift-7',
+          emoji: '🌅',
+          tag: 'Cupón de tarde',
+          title: 'Ver el Atardecer Juntos',
+          desc: 'Válido para escaparnos a ver el atardecer juntos.',
+          colors: {
+            bg: '#fffbeb',
+            stub: '#fde68a',
+            panel: '#ffffff',
+            pill: '#fef3c7',
+            accent: '#b45309',
+            ink: '#5c2905'
+          }
+        },
+        {
+          day: 8,
+          date: '2026-12-19',
+          dateLabel: '19 Dic',
+          sizeClass: 'gift-8',
+          emoji: '🍿',
+          tag: 'Cupón de relax',
+          title: 'Noche de Pelis / Series',
+          desc: 'Válido para una noche de pelis o series y algo rico para comer.',
+          colors: {
+            bg: '#eef2ff',
+            stub: '#c7d2fe',
+            panel: '#ffffff',
+            pill: '#e0e7ff',
+            accent: '#3730a3',
+            ink: '#1e1b4b'
+          }
+        },
+        {
+          day: 9,
+          date: '2026-12-20',
+          dateLabel: '20 Dic',
+          sizeClass: 'gift-9',
+          emoji: '🎟️',
+          tag: 'Cupón comodín',
+          title: 'Cupón Comodín',
+          desc: 'Válido para el plan que vos elijas; mañana llega el Día 10.',
+          colors: {
+            bg: '#fff5f5',
+            stub: '#f9d5d3',
+            panel: '#ffffff',
+            pill: '#fde8e8',
+            accent: '#b85d56',
+            ink: '#592622'
+          }
+        },
+        {
+          day: 10,
+          date: '2026-12-21',
+          dateLabel: '21 Dic',
+          sizeClass: 'gift-10',
+          isFinal: true,
+          letterParagraphs: [
+            'Mi amor,',
+            'Todo lo que estuvimos pasando durante este último año me ayudó a darme cuenta de lo equivocada que fue mi decisión hace unos años.',
+            'Sé que no puedo recuperar esos recuerdos que nos perdimos, esas fiestas, esas tardes tomando mate y todos esos pequeños momentos que compartimos. Pero sí puedo dejar de perderme la oportunidad de seguir viviendo momentos con vos.',
+            'Por eso, hoy quería preguntarte si me darías el placer de volver a compartir todo eso, de seguir sumando recuerdos, de tener nuevas historias para contar y de disfrutar juntos todas esas pequeñas cosas que hacen que estar con vos sea tan especial.',
+            '¿Me volverías a dar ese «bueno» que nos permitió vivir tantos momentos lindos?',
+            '¿Querés ser mi novia?'
+          ]
+        }
+      ];
+
+      function readState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return { seenWelcome: false, opened: {}, redeemed: {} };
+          }
+          var parsed = JSON.parse(raw);
+          return {
+            seenWelcome: Boolean(parsed.seenWelcome),
+            opened: parsed.opened && typeof parsed.opened === 'object' ? parsed.opened : {},
+            redeemed: parsed.redeemed && typeof parsed.redeemed === 'object' ? parsed.redeemed : {}
+          };
+        } catch (e) {
+          return { seenWelcome: false, opened: {}, redeemed: {} };
+        }
+      }
+
+      function writeState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {
+          // Ignorar errores de almacenamiento
+        }
+      }
+
+      var appState = readState();
+
+      var welcomeView = document.getElementById('view-welcome');
+      var calendarView = document.getElementById('view-calendar');
+      var goToSurpriseBtn = document.getElementById('goToSurpriseBtn');
+      var giftGrid = document.getElementById('giftGrid');
+      var dayModal = document.getElementById('dayModal');
+      var modalBody = document.getElementById('modalBody');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+      var toastEl = document.getElementById('toast');
+      var toastTimeout = null;
+
+      function notify(msg) {
+        toastEl.textContent = safeText(msg, '');
+        toastEl.classList.add('is-shown');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toastEl.classList.remove('is-shown');
+        }, 2600);
+      }
+
+      function setView(target) {
+        if (target === 'welcome') {
+          welcomeView.classList.add('active-view');
+          calendarView.classList.remove('active-view');
+        } else {
+          welcomeView.classList.remove('active-view');
+          calendarView.classList.add('active-view');
+          renderGrid();
+        }
+      }
+
+      function isUnlocked(dateIso) {
+        var parts = safeText(dateIso, '2026-12-12').split('-');
+        var y = Number(parts[0]) || 2026;
+        var m = Number(parts[1]) || 12;
+        var d = Number(parts[2]) || 12;
+        var targetDate = new Date(y, m - 1, d, 0, 0, 0, 0);
+        return new Date().getTime() >= targetDate.getTime();
+      }
+
+      function renderGrid() {
+        giftGrid.innerHTML = '';
+
+        DAYS.forEach(function (item) {
+          var unlocked = isUnlocked(item.date);
+          var isOpened = Boolean(appState.opened[item.day]);
+          var isRedeemed = Boolean(appState.redeemed[item.day]);
+
+          var box = document.createElement('div');
+          box.className = 'gift-box ' + safeText(item.sizeClass, '');
+          if (item.isFinal) {
+            box.classList.add('is-final');
+          }
+          if (!unlocked) {
+            box.classList.add('is-locked');
+          }
+          if (isRedeemed) {
+            box.classList.add('is-redeemed');
+          }
+
+          var bow = document.createElement('div');
+          bow.className = 'gift-bow';
+          bow.setAttribute('aria-hidden', 'true');
+          var bowCenter = document.createElement('span');
+          bowCenter.className = 'gift-bow-center';
+          bow.appendChild(bowCenter);
+          box.appendChild(bow);
+
+          var statusText = 'Bloqueado 🔒';
+          if (unlocked) {
+            if (item.isFinal) {
+              statusText = isOpened ? 'Leída ✨' : 'Disponible ✨';
+            } else if (isRedeemed) {
+              statusText = 'Canjeado ✅';
+            } else if (isOpened) {
+              statusText = 'Abierto 🎟️';
+            } else {
+              statusText = 'Disponible ✨';
+            }
+          }
+
+          var info = document.createElement('div');
+          info.className = 'gift-info';
+
+          var dayLabel = document.createElement('div');
+          dayLabel.className = 'gift-day';
+          dayLabel.textContent = item.isFinal
+            ? 'Día 10 • ' + safeText(item.dateLabel, '21 Dic') + ' 🎁'
+            : 'Día ' + safeText(item.day, '');
+
+          var dateText = document.createElement('div');
+          dateText.className = 'gift-date';
+          dateText.textContent = item.isFinal ? 'Carta final' : safeText(item.dateLabel, '');
+
+          var badge = document.createElement('div');
+          badge.className = 'gift-status';
+          badge.textContent = statusText;
+
+          info.appendChild(dayLabel);
+          info.appendChild(dateText);
+          info.appendChild(badge);
+          box.appendChild(info);
+
+          box.addEventListener('click', function () {
+            if (!isUnlocked(item.date)) {
+              box.classList.remove('is-shaking');
+              void box.offsetWidth;
+              box.classList.add('is-shaking');
+              notify('Disponible a partir del ' + safeText(item.dateLabel, '') + ' de 2026 🔒');
+              return;
+            }
+
+            if (!appState.opened[item.day]) {
+              appState.opened[item.day] = true;
+              writeState(appState);
+              renderGrid();
+            }
+
+            openDayModal(item);
+          });
+
+          giftGrid.appendChild(box);
+        });
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        var rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawWrappedText(ctx, text, cx, startY, maxW, lineH) {
+        var clean = safeText(text, '');
+        if (!clean) return;
+        var words = clean.split(/\s+/);
+        var current = '';
+        var y = startY;
+
+        for (var i = 0; i < words.length; i++) {
+          var test = current ? current + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && current) {
+            ctx.fillText(current, cx, y);
+            current = words[i];
+            y += lineH;
+          } else {
+            current = test;
+          }
+        }
+        if (current) {
+          ctx.fillText(current, cx, y);
+        }
+      }
+
+      function buildCouponPng(item, redeemedStampText) {
+        return new Promise(function (resolve) {
+          var c = item.colors || {};
+          var dayNum = safeText(item.day, '');
+          var dateLbl = safeText(item.dateLabel, '');
+          var tagStr = safeText(item.tag, 'Cupón');
+          var emojiStr = safeText(item.emoji, '🎟️');
+          var titleStr = safeText(item.title, 'Cupón especial');
+          var descStr = safeText(item.desc, '');
+          var stampTime = safeText(redeemedStampText, '');
+
+          var bgCol = safeText(c.bg, '#fdf2f8');
+          var stubCol = safeText(c.stub, '#fbcfe8');
+          var panelCol = safeText(c.panel, '#ffffff');
+          var pillCol = safeText(c.pill, '#fce7f3');
+          var accentCol = safeText(c.accent, '#be185d');
+          var inkCol = safeText(c.ink, '#6b0d36');
+
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var baseW = 960;
+          var baseH = 480;
+          var canvas = document.createElement('canvas');
+          canvas.width = baseW * dpr;
+          canvas.height = baseH * dpr;
+
+          var ctx = canvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+
+          ctx.fillStyle = '#121115';
+          ctx.fillRect(0, 0, baseW, baseH);
+
+          var pad = 28;
+          var tW = baseW - pad * 2;
+          var tH = baseH - pad * 2;
+          var stubW = 196;
+          var cutX = pad + stubW;
+
+          ctx.save();
+          ctx.fillStyle = bgCol;
+          drawRoundedRect(ctx, pad, pad, tW, tH, 28);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.fillStyle = stubCol;
+          drawRoundedRect(ctx, pad, pad, stubW, tH, 28);
+          ctx.fill();
+          ctx.fillRect(cutX - 24, pad, 24, tH);
+          ctx.restore();
+
+          ctx.save();
+          ctx.fillStyle = panelCol;
+          drawRoundedRect(ctx, cutX + 18, pad + 20, baseW - pad - 20 - (cutX + 18), tH - 40, 22);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = accentCol;
+          ctx.lineWidth = 7;
+          drawRoundedRect(ctx, pad, pad, tW, tH, 28);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = accentCol;
+          ctx.lineWidth = 4;
+          ctx.setLineDash([10, 9]);
+          ctx.beginPath();
+          ctx.moveTo(cutX, pad + 22);
+          ctx.lineTo(cutX, baseH - pad - 22);
+          ctx.stroke();
+          ctx.restore();
+
+          [pad, baseH - pad].forEach(function (notchY) {
+            ctx.save();
+            ctx.fillStyle = '#121115';
+            ctx.beginPath();
+            ctx.arc(cutX, notchY, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = accentCol;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          var stubCx = pad + stubW / 2;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = inkCol;
+          ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(dayNum ? 'DÍA ' + dayNum : 'CUPÓN', stubCx, pad + 68);
+
+          ctx.fillStyle = accentCol;
+          ctx.font = '26px sans-serif';
+          ['♡', '♥', '♡', '♥'].forEach(function (sym, idx) {
+            ctx.fillText(sym, stubCx, pad + 128 + idx * 48);
+          });
+
+          if (dateLbl) {
+            ctx.fillStyle = inkCol;
+            ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(dateLbl.toUpperCase(), stubCx, baseH - pad - 34);
+          }
+
+          var bodyLeft = cutX + 18;
+          var bodyW = baseW - pad - 20 - bodyLeft;
+          var bodyCx = bodyLeft + bodyW / 2;
+
+          ctx.fillStyle = pillCol;
+          drawRoundedRect(ctx, bodyCx - 120, pad + 42, 240, 34, 17);
+          ctx.fill();
+
+          ctx.fillStyle = accentCol;
+          ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(tagStr.toUpperCase(), bodyCx, pad + 64);
+
+          ctx.fillStyle = inkCol;
+          ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText((emojiStr ? emojiStr + ' ' : '') + titleStr, bodyCx, pad + 132);
+
+          if (descStr) {
+            ctx.fillStyle = '#374151';
+            ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+            drawWrappedText(ctx, descStr, bodyCx, pad + 182, bodyW - 60, 29);
+          }
+
+          if (stampTime) {
+            ctx.fillStyle = inkCol;
+            ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Canjeado: ' + stampTime, bodyCx, baseH - pad - 38);
+          }
+
+          ctx.save();
+          ctx.translate(bodyCx, baseH / 2 + 8);
+          ctx.rotate(-12 * Math.PI / 180);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 6;
+          drawRoundedRect(ctx, -175, -40, 350, 80, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#15803d';
+          ctx.font = '900 36px "Plus Jakarta Sans", sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('CANJEADO ✓', 0, 2);
+          ctx.restore();
+
+          var dataUrl = canvas.toDataURL('image/png');
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              resolve({ dataUrl: dataUrl, blob: blob });
+            }, 'image/png');
+          } else {
+            resolve({ dataUrl: dataUrl, blob: null });
+          }
+        });
+      }
+
+      function triggerPngDownload(dataUrl, fileName) {
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = safeText(fileName, 'cupon-canjeado.png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      function sendWhatsAppRedemption(item) {
+        var dNum = safeText(item.day, '');
+        var tStr = safeText(item.title, 'Cupón');
+        var msg = 'CUPÓN CANJEADO: Dia ' + dNum + ', ' + tStr;
+        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function openDayModal(item) {
+        modalBody.innerHTML = '';
+
+        if (!item.isFinal) {
+          var c = item.colors || {};
+          var dNum = safeText(item.day, '');
+          var dLbl = safeText(item.dateLabel, '');
+          var tStr = safeText(item.title, 'Cupón especial');
+          var descStr = safeText(item.desc, '');
+          var tagStr = safeText(item.tag, 'Cupón');
+          var emoStr = safeText(item.emoji, '🎟️');
+
+          var saved = appState.redeemed[item.day];
+          var alreadyRedeemed = Boolean(saved);
+          var savedWhen = alreadyRedeemed ? safeText(saved.when, '') : '';
+
+          var container = document.createElement('div');
+
+          var heading = document.createElement('h2');
+          heading.id = 'modalTitle';
+          heading.className = 'font-serif-title';
+          heading.style.fontSize = '1.85rem';
+          heading.style.color = '#f9e7b2';
+          heading.textContent = (dNum ? 'Día ' + dNum : 'Cupón') + (dLbl ? ' • ' + dLbl : '');
+          container.appendChild(heading);
+
+          var ticket = document.createElement('div');
+          ticket.className = 'ticket-coupon' + (alreadyRedeemed ? ' is-redeemed' : '');
+          ticket.style.setProperty('--t-bg', safeText(c.bg, '#fdf2f8'));
+          ticket.style.setProperty('--t-stub', safeText(c.stub, '#fbcfe8'));
+          ticket.style.setProperty('--t-panel', safeText(c.panel, '#ffffff'));
+          ticket.style.setProperty('--t-pill', safeText(c.pill, '#fce7f3'));
+          ticket.style.setProperty('--t-accent', safeText(c.accent, '#be185d'));
+          ticket.style.setProperty('--t-ink', safeText(c.ink, '#6b0d36'));
+
+          var stub = document.createElement('div');
+          stub.className = 'ticket-stub';
+          stub.setAttribute('aria-hidden', 'true');
+
+          var stubDay = document.createElement('span');
+          stubDay.className = 'ticket-stub-label';
+          stubDay.textContent = dNum ? 'DÍA ' + dNum : 'CUPÓN';
+
+          var stubMarks = document.createElement('div');
+          stubMarks.className = 'ticket-stub-marks';
+          stubMarks.innerHTML = '<span>♡</span><span>♥</span><span>♡</span><span>♥</span>';
+
+          var stubDate = document.createElement('span');
+          stubDate.className = 'ticket-stub-date';
+          stubDate.textContent = dLbl;
+
+          stub.appendChild(stubDay);
+          stub.appendChild(stubMarks);
+          stub.appendChild(stubDate);
+
+          var body = document.createElement('div');
+          body.className = 'ticket-body';
+
+          var tagEl = document.createElement('span');
+          tagEl.className = 'ticket-tag';
+          tagEl.textContent = tagStr;
+
+          var emojiEl = document.createElement('div');
+          emojiEl.className = 'ticket-emoji';
+          emojiEl.textContent = emoStr;
+
+          var titleEl = document.createElement('div');
+          titleEl.className = 'ticket-title';
+          titleEl.textContent = tStr;
+
+          var descEl = document.createElement('p');
+          descEl.className = 'ticket-desc';
+          descEl.textContent = descStr;
+
+          var stamp = document.createElement('div');
+          stamp.className = 'redeemed-stamp';
+          stamp.textContent = 'CANJEADO ✓';
+
+          body.appendChild(tagEl);
+          body.appendChild(emojiEl);
+          body.appendChild(titleEl);
+          body.appendChild(descEl);
+          body.appendChild(stamp);
+
+          ticket.appendChild(stub);
+          ticket.appendChild(body);
+          container.appendChild(ticket);
+
+          var pngBox = document.createElement('div');
+          pngBox.className = 'png-box' + (alreadyRedeemed ? ' is-visible' : '');
+
+          var pngImg = document.createElement('img');
+          pngImg.alt = 'Cupón ' + tStr + ' canjeado';
+
+          var fileName = 'cupon-dia-' + (dNum || 'especial') + '-canjeado.png';
+          var dlLink = document.createElement('a');
+          dlLink.className = 'png-download-link';
+          dlLink.download = fileName;
+          dlLink.textContent = 'Descargar PNG de nuevo';
+
+          pngBox.appendChild(pngImg);
+          pngBox.appendChild(dlLink);
+          container.appendChild(pngBox);
+
+          var redeemBtn = document.createElement('button');
+          redeemBtn.type = 'button';
+          redeemBtn.className = 'btn-redeem';
+          redeemBtn.textContent = 'Canjear cupón';
+          container.appendChild(redeemBtn);
+
+          modalBody.appendChild(container);
+
+          if (alreadyRedeemed) {
+            buildCouponPng(item, savedWhen).then(function (res) {
+              pngImg.src = res.dataUrl;
+              dlLink.href = res.dataUrl;
+              pngBox.classList.add('is-visible');
+            });
+          }
+
+          redeemBtn.addEventListener('click', function () {
+            var formattedNow = safeText(
+              new Date().toLocaleString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+              }),
+              'Hoy'
+            );
+            var whenText = safeText(
+              appState.redeemed[item.day] && appState.redeemed[item.day].when,
+              formattedNow
+            );
+
+            appState.redeemed[item.day] = { when: whenText };
+            writeState(appState);
+            renderGrid();
+            ticket.classList.add('is-redeemed');
+
+            buildCouponPng(item, whenText).then(function (res) {
+              pngImg.src = res.dataUrl;
+              dlLink.href = res.dataUrl;
+              pngBox.classList.add('is-visible');
+              triggerPngDownload(res.dataUrl, fileName);
+              notify('Cupón CANJEADO ✓ • PNG descargado');
+              sendWhatsAppRedemption(item);
+            });
+          });
+        } else {
+          // Día 10: Únicamente la carta
+          var finalWrap = document.createElement('div');
+
+          var finalHeading = document.createElement('h2');
+          finalHeading.id = 'modalTitle';
+          finalHeading.className = 'font-serif-title';
+          finalHeading.style.fontSize = '1.9rem';
+          finalHeading.style.color = '#f9e7b2';
+          finalHeading.textContent = 'Día 10 • ' + safeText(item.dateLabel, '21 Dic');
+          finalWrap.appendChild(finalHeading);
+
+          var letterCard = document.createElement('div');
+          letterCard.className = 'letter-card';
+
+          var paras = Array.isArray(item.letterParagraphs) ? item.letterParagraphs : [];
+          paras.forEach(function (txt, idx) {
+            var p = document.createElement('p');
+            if (idx === 0) {
+              p.className = 'letter-salutation';
+            } else if (idx === paras.length - 1) {
+              p.className = 'letter-closing';
+            }
+            p.textContent = safeText(txt, '');
+            letterCard.appendChild(p);
+          });
+
+          finalWrap.appendChild(letterCard);
+          modalBody.appendChild(finalWrap);
+        }
+
+        dayModal.classList.add('is-open');
+      }
+
+      function closeDayModal() {
+        dayModal.classList.remove('is-open');
+      }
+
+      goToSurpriseBtn.addEventListener('click', function () {
+        appState.seenWelcome = true;
+        writeState(appState);
+        setView('calendar');
+      });
+
+      closeModalBtn.addEventListener('click', closeDayModal);
+
+      dayModal.addEventListener('click', function (e) {
+        if (e.target === dayModal) {
+          closeDayModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dayModal.classList.contains('is-open')) {
+          closeDayModal();
+        }
+      });
+
+      if (appState.seenWelcome) {
+        setView('calendar');
+      } else {
+        setView('welcome');
+      }
+    })();
+  </script>
+</body>
+</html>
